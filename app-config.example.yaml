@@ -1,0 +1,36 @@
+app:
+  title: Opstree Backstage Assignment
+  baseUrl: http://localhost:3000
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+  auth:
+    keys:
+      - secret: ${BACKEND_SECRET}
+
+auth:
+  environment: development
+  providers:
+    gitlab:
+      development:
+        clientId: ${GITLAB_CLIENT_ID}
+        clientSecret: ${GITLAB_CLIENT_SECRET}
+        audience: https://gitlab.com
+
+integrations:
+  gitlab:
+    - host: gitlab.com
+      token: ${GITLAB_TOKEN}
+
+catalog:
+  locations:
+    - type: file
+      target: ./catalog-info.yaml
+
+rbac:
+  userRoles:
+    user:default/admin: administrator
+    user:default/developer: developer
+    user:default/viewer: viewer

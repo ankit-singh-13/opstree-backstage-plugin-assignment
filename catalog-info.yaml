@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: opstree-demo-service
+  description: Sample GitLab repository registered in the Backstage catalog
+  annotations:
+    gitlab.com/project-slug: platform/demo-service
+    backstage.io/source-location: url:https://gitlab.com/platform/demo-service
+  links:
+    - url: https://gitlab.com/platform/demo-service
+      title: GitLab Repository
+      icon: gitlab
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/admin
